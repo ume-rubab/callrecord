@@ -1,0 +1,30 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.call_record">
+
+    <application
+        android:label="Call Recorder"
+        android:usesCleartextTraffic="true"
+        tools:replace="android:label">
+
+        <!-- ✅ Call Receiver -->
+        <receiver 
+            android:name=".CallReceiver" 
+            android:exported="true"
+            tools:replace="android:exported">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ✅ Call Recorder Service -->
+        <service
+            android:name=".CallRecorderService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone"
+            tools:replace="android:exported"/>
+    </application>
+
+</manifest>
